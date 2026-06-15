@@ -1,0 +1,3 @@
+namespace Despensa360.Infrastructure;
+
+public sealed class InfrastructureAssemblyReference;
