@@ -1,3 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-
+  <PropertyGroup>
+    <NoWarn>CA1040</NoWarn> <!-- Ignorar la advertencia de interfaz vacía -->
+  </PropertyGroup>
 </Project>
