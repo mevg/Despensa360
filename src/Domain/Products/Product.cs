@@ -37,7 +37,7 @@ public class Product : AggregateRoot<ProductId>
     {
         if (string.IsNullOrEmpty(name))
         {
-            throw new DomainException("Product name is required");
+            throw new DomainException("Product name is required.");
         }
 
         return new(ProductId.Create(),
