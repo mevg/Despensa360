@@ -1,4 +1,4 @@
-namespace Domain.Common;
+namespace Despensa360.Domain.Common;
 
 public class DomainException : Exception
 {

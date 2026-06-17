@@ -1,4 +1,4 @@
-namespace Domain.Common;
+namespace Despensa360.Domain.Common;
 
 public class AppResult
 {
@@ -34,17 +34,16 @@ public class AppResult
 
 public class AppResult<TValue> : AppResult
 {
-    private readonly TValue? _value;
-
     protected internal AppResult(TValue? value, bool isSuccess, AppError error)
         : base(isSuccess, error)
     {
-        _value = value;
+        Value = value;
     }
 
     [NotNull]
+    [AllowNull]
     public TValue Value => IsSuccess
-        ? _value!
+        ? field!
         : throw new InvalidOperationException("The value of a failure result can not be accessed.");
 
     public static implicit operator AppResult<TValue>(TValue? value) => Create(value);
