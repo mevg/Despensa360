@@ -1,6 +1,6 @@
 namespace Despensa360.Domain.SharedKernel;
 
-public sealed record Quantity(decimal Value, UnitId UnitId)
+public record struct Quantity(decimal Value, UnitId UnitId)
 {
     public static Quantity Create(decimal value, UnitId unitId)
     {
@@ -12,14 +12,14 @@ public sealed record Quantity(decimal Value, UnitId UnitId)
         return new Quantity(value, unitId);
     }
 
-    internal Quantity Add(Quantity quantity)
+    public readonly Quantity Add(Quantity quantity)
     {
         EnsureSameUnit(quantity);
 
         return Create(Value + quantity.Value, UnitId);
     }
 
-    internal Quantity Subtract(Quantity quantity)
+    public readonly Quantity Subtract(Quantity quantity)
     {
         EnsureSameUnit(quantity);
 
@@ -31,7 +31,7 @@ public sealed record Quantity(decimal Value, UnitId UnitId)
         return Create(Value - quantity.Value, UnitId);
     }
 
-    private void EnsureSameUnit(Quantity quantity)
+    private readonly void EnsureSameUnit(Quantity quantity)
     {
         if (UnitId != quantity.UnitId)
         {

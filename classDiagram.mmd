@@ -1,0 +1,111 @@
+classDiagram
+    class Product {
+        +ProductId Id
+        +string Name
+        +string? Description
+        +CategoryId CategoryId
+        +UnitId DefaultUnitId
+        +bool IsPerishable
+        +int? ExpirationWarningDays
+        +bool IsActive
+    }
+
+    class Category {
+        +CategoryId Id
+        +string Name
+        +CategoryId? ParentCategoryId
+        +bool IsActive
+    }
+
+    class Location {
+        +LocationId Id
+        +string Name
+        +LocationId? ParentLocationId
+        +bool IsActive
+    }
+
+    class Unit {
+        +UnitId Id
+        +string Name
+        +string Abbreviation
+        +bool AllowsDecimal
+        +bool IsActive
+    }
+
+    class InventoryItem {
+        +InventoryItemId Id
+        +ProductId ProductId
+        +LocationId LocationId
+        +Quantity Quantity
+        +Quantity MinimumQuantity
+        +DateOnly? ExpirationDate
+        +string? Notes
+        +AddStock()
+        +Consume()
+        +Adjust()
+        +MoveTo()
+        +IsLowStock()
+        +IsExpired()
+        +IsExpiringSoon()
+    }
+
+    class InventoryMovement {
+        +InventoryMovementId Id
+        +ProductId ProductId
+        +LocationId LocationId
+        +MovementType Type
+        +Quantity Quantity
+        +string Reason
+        +DateTime CreatedAt
+    }
+
+    class ShoppingList {
+        +ShoppingListId Id
+        +string Name
+        +ShoppingListStatus Status
+        +List~ShoppingListItem~ Items
+        +AddItem()
+        +CheckItem()
+        +Complete()
+        +Cancel()
+    }
+
+    class ShoppingListItem {
+        +ShoppingListItemId Id
+        +ProductId ProductId
+        +Quantity Quantity
+        +bool IsChecked
+        +string? Notes
+    }
+
+    class Quantity {
+        +decimal Value
+        +UnitId UnitId
+    }
+
+    class MovementType {
+        <<enumeration>>
+        In
+        Out
+        Adjust
+        Move
+        Waste
+    }
+
+    class ShoppingListStatus {
+        <<enumeration>>
+        Draft
+        Active
+        Completed
+        Cancelled
+    }
+
+    Category "1" --> "*" Product
+    Unit "1" --> "*" Product
+    Product "1" --> "*" InventoryItem
+    Location "1" --> "*" InventoryItem
+    InventoryItem "1" --> "*" InventoryMovement
+    ShoppingList "1" --> "*" ShoppingListItem
+    Product "1" --> "*" ShoppingListItem
+    InventoryItem --> Quantity
+    ShoppingListItem --> Quantity

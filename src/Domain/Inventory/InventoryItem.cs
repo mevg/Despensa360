@@ -9,7 +9,7 @@ public class InventoryItem : AggregateRoot<InventoryId>
         LocationId locationId,
         Quantity quantity,
         Quantity minimumQuantity,
-        DateOnly expirationDate,
+        DateOnly? expirationDate,
         string? notes)
         : base(id)
     {
@@ -35,7 +35,7 @@ public class InventoryItem : AggregateRoot<InventoryId>
         LocationId locationId,
         Quantity quantity,
         Quantity minimumQuantity,
-        DateOnly expirationDate,
+        DateOnly? expirationDate,
         string? notes
     )
     {
@@ -137,9 +137,6 @@ public class InventoryItem : AggregateRoot<InventoryId>
 
     private static void EnsureSameUnit(Quantity current, Quantity incoming)
     {
-        ArgumentNullException.ThrowIfNull(current);
-        ArgumentNullException.ThrowIfNull(incoming);
-
         if (current.UnitId != incoming.UnitId)
         {
             throw new DomainException("Quantity unit does not match inventory unit.");

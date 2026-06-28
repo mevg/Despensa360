@@ -1,4 +1,13 @@
 <Solution>
+  <Folder Name="/SolutionItems/">
+    <File Path="commitlint.config.cjs" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="dotnet-tools.json" />
+    <File Path="package.json" />
+    <File Path="README.md" />
+    <File Path="version.json" />
+  </Folder>
   <Folder Name="/src/" />
   <Folder Name="/src/Api/">
     <Project Path="src/Api/Despensa360.Api.csproj" />
