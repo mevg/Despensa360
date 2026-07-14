@@ -6,4 +6,5 @@ global using Despensa360.Domain.Products;
 global using Despensa360.Domain.Products.ValueObjects;
 global using Despensa360.Domain.SharedKernel;
 global using Despensa360.Domain.Shopping;
+
 global using Shouldly;

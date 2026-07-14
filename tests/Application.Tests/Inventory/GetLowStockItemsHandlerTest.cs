@@ -3,14 +3,14 @@ namespace Despensa360.Application.Tests.Inventory;
 [TestSubject(typeof(GetLowStockItemsHandler))]
 public class GetLowStockItemsHandlerTest
 {
-    private readonly IInventoryRepository _inventoryRepository =  Substitute.For<IInventoryRepository>();
+    private readonly IInventoryRepository _inventoryRepository = Substitute.For<IInventoryRepository>();
     private readonly GetLowStockItemsHandler _handler;
 
     public GetLowStockItemsHandlerTest()
     {
         _handler = new GetLowStockItemsHandler(_inventoryRepository);
     }
-    
+
     [Fact]
     public async Task Handle_Should_Return_Low_Stock_Items()
     {

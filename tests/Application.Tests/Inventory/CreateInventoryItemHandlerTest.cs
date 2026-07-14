@@ -25,11 +25,11 @@ public class CreateInventoryItemHandlerTest
         var productId = Guid.Parse("c11eaa40-0437-4e0b-bd02-cf7731c2fc25");
         var locationId = Guid.Parse("d3ab178f-e9dd-4b60-ad83-fc11ce8b50a1");
         var unitId = Guid.Parse("2aa8745e-ecfc-47ad-8317-cab275fb4b1c");
-        var quantity =  3;
-        var minimumQuantity =  1;
-        var expirationDate =  new DateOnly(2026, 7, 1);
+        var quantity = 3;
+        var minimumQuantity = 1;
+        var expirationDate = new DateOnly(2026, 7, 1);
         var notes = "this is a note.";
-        
+
         var command = new CreateInventoryItemCommand(
             productId,
             locationId,
@@ -38,20 +38,20 @@ public class CreateInventoryItemHandlerTest
             minimumQuantity,
             expirationDate,
             notes);
-        
+
         _ = _productRepository
             .ExistsAsync(new ProductId(productId),
                 Arg.Any<CancellationToken>())
             .Returns(true);
-        
-       _ = _locationRepository
-            .ExistsAsync(new LocationId(locationId), Arg.Any<CancellationToken>())
-            .Returns(true);
-        
-       _ = _unitRepository
-            .ExistsAsync(new UnitId(unitId), Arg.Any<CancellationToken>())
-            .Returns(true);
-        
+
+        _ = _locationRepository
+             .ExistsAsync(new LocationId(locationId), Arg.Any<CancellationToken>())
+             .Returns(true);
+
+        _ = _unitRepository
+             .ExistsAsync(new UnitId(unitId), Arg.Any<CancellationToken>())
+             .Returns(true);
+
         var result = await _handler.Handle(
             command,
             CancellationToken.None);
@@ -68,11 +68,11 @@ public class CreateInventoryItemHandlerTest
                     item.ExpirationDate == new DateOnly(2026, 7, 1) &&
                     item.Notes == "this is a note."),
                 Arg.Any<CancellationToken>());
-            _ = await _unitOfWork
-                .Received(1)
-                .SaveChangesAsync(Arg.Any<CancellationToken>());
+        _ = await _unitOfWork
+            .Received(1)
+            .SaveChangesAsync(Arg.Any<CancellationToken>());
     }
-    
+
     [Fact]
     public async Task Handle_Should_Throw_When_Product_Does_Not_Exist()
     {
@@ -101,7 +101,7 @@ public class CreateInventoryItemHandlerTest
             .DidNotReceive()
             .SaveChangesAsync(Arg.Any<CancellationToken>());
     }
-    
+
     [Fact]
     public async Task Handle_Should_Throw_When_Location_Does_Not_Exist()
     {
@@ -130,7 +130,7 @@ public class CreateInventoryItemHandlerTest
             .DidNotReceive()
             .SaveChangesAsync(Arg.Any<CancellationToken>());
     }
-    
+
     [Fact]
     public async Task Handle_Should_Throw_When_Unit_Does_Not_Exist()
     {
