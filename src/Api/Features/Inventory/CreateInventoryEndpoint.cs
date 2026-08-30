@@ -3,7 +3,7 @@ namespace Despensa360.Api.Features.Inventory;
 public static class CreateInventoryEndpoint
 {
     public static async Task<IResult> Handle(
-        CreateInventoryItemCommand request,
+        [FromBody] CreateInventoryItemCommand request,
         ICommandHandler<CreateInventoryItemCommand, InventoryId> handler,
         CancellationToken cancellationToken)
     {

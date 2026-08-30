@@ -1,10 +1,10 @@
 namespace Despensa360.Application.Inventory;
 
 public sealed record CreateInventoryItemCommand(
-    Guid ProductId,
-    Guid LocationId,
+    string ProductId,
+    string LocationId,
     decimal Quantity,
-    Guid UnitId,
+    string UnitId,
     decimal MinimumQuantity,
     DateOnly? ExpirationDate,
     string? Notes) : ICommand<InventoryId>;
@@ -22,9 +22,9 @@ public sealed class CreateInventoryItemHandler(
         CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(command, nameof(command));
-        var productId = new ProductId(command.ProductId);
-        var locationId = new LocationId(command.LocationId);
-        var unitId = new UnitId(command.UnitId);
+        var productId = new ProductId(Guid.Parse(command.ProductId));
+        var locationId = new LocationId(Guid.Parse(command.LocationId));
+        var unitId = new UnitId(Guid.Parse(command.UnitId));
 
         if (!await productRepository.ExistsAsync(productId, cancellationToken).ConfigureAwait(false))
         {

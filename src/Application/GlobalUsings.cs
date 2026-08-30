@@ -8,4 +8,8 @@ global using Despensa360.Domain.Products;
 global using Despensa360.Domain.Products.ValueObjects;
 global using Despensa360.Domain.SharedKernel;
 
+global using FluentValidation;
+
 global using Microsoft.Extensions.DependencyInjection;
+
+global using SharpGrip.FluentValidation.AutoValidation.Endpoints.Extensions;
