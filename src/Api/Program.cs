@@ -1,3 +1,4 @@
+using Despensa360.Api.Features.Inventory;
 using Despensa360.Api.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,5 +17,5 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
+app.MapInventoryEndpoints();
 app.Run();
