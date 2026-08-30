@@ -1,7 +1,4 @@
-using Despensa360.Api.Features.Inventory;
-using Despensa360.Api.Infrastructure;
-using Despensa360.Application;
-using Despensa360.Infrastructure;
+using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,6 +15,12 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     _ = app.MapOpenApi();
+    app.MapScalarApiReference(options =>
+    {
+        options.WithTitle("Despensa 360");
+        options.WithTheme(ScalarTheme.BluePlanet);
+        options.WithDefaultHttpClient(ScalarTarget.CSharp, ScalarClient.HttpClient);
+    });
 }
 
 app.UseHttpsRedirection();
