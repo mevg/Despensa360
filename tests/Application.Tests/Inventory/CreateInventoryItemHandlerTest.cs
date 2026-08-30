@@ -22,9 +22,9 @@ public class CreateInventoryItemHandlerTest
     [Fact]
     public async Task Handle_Should_Create_Inventory_Item()
     {
-        var productId = Guid.Parse("c11eaa40-0437-4e0b-bd02-cf7731c2fc25");
-        var locationId = Guid.Parse("d3ab178f-e9dd-4b60-ad83-fc11ce8b50a1");
-        var unitId = Guid.Parse("2aa8745e-ecfc-47ad-8317-cab275fb4b1c");
+        var productId = "c11eaa40-0437-4e0b-bd02-cf7731c2fc25";
+        var locationId = "d3ab178f-e9dd-4b60-ad83-fc11ce8b50a1";
+        var unitId = "2aa8745e-ecfc-47ad-8317-cab275fb4b1c";
         var quantity = 3;
         var minimumQuantity = 1;
         var expirationDate = new DateOnly(2026, 7, 1);
@@ -40,16 +40,16 @@ public class CreateInventoryItemHandlerTest
             notes);
 
         _ = _productRepository
-            .ExistsAsync(new ProductId(productId),
+            .ExistsAsync(new ProductId(Guid.Parse(productId)),
                 Arg.Any<CancellationToken>())
             .Returns(true);
 
         _ = _locationRepository
-             .ExistsAsync(new LocationId(locationId), Arg.Any<CancellationToken>())
+             .ExistsAsync(new LocationId(Guid.Parse(locationId)), Arg.Any<CancellationToken>())
              .Returns(true);
 
         _ = _unitRepository
-             .ExistsAsync(new UnitId(unitId), Arg.Any<CancellationToken>())
+             .ExistsAsync(new UnitId(Guid.Parse(unitId)), Arg.Any<CancellationToken>())
              .Returns(true);
 
         var result = await _handler.Handle(
@@ -60,10 +60,10 @@ public class CreateInventoryItemHandlerTest
             .Received(1)
             .AddAsync(
                 Arg.Is<InventoryItem>(item =>
-                    item.ProductId == new ProductId(productId) &&
-                    item.LocationId == new LocationId(locationId) &&
+                    item.ProductId == new ProductId(Guid.Parse(productId)) &&
+                    item.LocationId == new LocationId(Guid.Parse(locationId)) &&
                     item.Quantity.Value == 3 &&
-                    item.Quantity.UnitId == new UnitId(unitId) &&
+                    item.Quantity.UnitId == new UnitId(Guid.Parse(unitId)) &&
                     item.MinimumQuantity.Value == 1 &&
                     item.ExpirationDate == new DateOnly(2026, 7, 1) &&
                     item.Notes == "this is a note."),
@@ -76,11 +76,15 @@ public class CreateInventoryItemHandlerTest
     [Fact]
     public async Task Handle_Should_Throw_When_Product_Does_Not_Exist()
     {
+        var productId = Guid.NewGuid();
+        var locationId = Guid.NewGuid();
+        var unitId = Guid.NewGuid();
+
         var command = new CreateInventoryItemCommand(
-            Guid.NewGuid(),
-            Guid.NewGuid(),
+            productId.ToString(),
+            locationId.ToString(),
             1m,
-            Guid.NewGuid(),
+            unitId.ToString(),
             0.5m,
             null,
             null);
@@ -105,14 +109,19 @@ public class CreateInventoryItemHandlerTest
     [Fact]
     public async Task Handle_Should_Throw_When_Location_Does_Not_Exist()
     {
+        var productId = Guid.NewGuid();
+        var locationId = Guid.NewGuid();
+        var unitId = Guid.NewGuid();
+
         var command = new CreateInventoryItemCommand(
-            Guid.NewGuid(),
-            Guid.NewGuid(),
+            productId.ToString(),
+            locationId.ToString(),
             1m,
-            Guid.NewGuid(),
+            unitId.ToString(),
             0.5m,
             null,
             null);
+
 
         _ = _locationRepository
             .ExistsAsync(Arg.Any<LocationId>(), Arg.Any<CancellationToken>())
@@ -134,14 +143,19 @@ public class CreateInventoryItemHandlerTest
     [Fact]
     public async Task Handle_Should_Throw_When_Unit_Does_Not_Exist()
     {
+        var productId = Guid.NewGuid();
+        var locationId = Guid.NewGuid();
+        var unitId = Guid.NewGuid();
+
         var command = new CreateInventoryItemCommand(
-            Guid.NewGuid(),
-            Guid.NewGuid(),
+            productId.ToString(),
+            locationId.ToString(),
             1m,
-            Guid.NewGuid(),
+            unitId.ToString(),
             0.5m,
             null,
             null);
+
 
         _ = _unitRepository
             .ExistsAsync(Arg.Any<UnitId>(), Arg.Any<CancellationToken>())
