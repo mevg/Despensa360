@@ -1,8 +1,3 @@
-using Despensa360.Infrastructure.Persistence;
-using Despensa360.Infrastructure.Persistence.Repositories;
-
-using Microsoft.Extensions.Configuration;
-
 namespace Despensa360.Infrastructure;
 
 public static class InfrastructureDependencyInjection
@@ -18,7 +13,18 @@ public static class InfrastructureDependencyInjection
                 b =>
                     b.MigrationsAssembly(typeof(ApplicationDbContext).Assembly.FullName)));
         services.AddScoped<IUnitOfWork>(provider => provider.GetRequiredService<ApplicationDbContext>());
-        services.AddScoped<IInventoryRepository, InventoryRepository>();
+        services.AddRepositories();
         return services;
+    }
+
+    public static void AddRepositories(this IServiceCollection services)
+    {
+        var assembly = typeof(InventoryRepository).Assembly;
+        services.Scan(scan => scan
+            .FromAssemblies(assembly)
+            .AddClasses(classes =>
+                classes.Where(type => type.Name.EndsWith("Repository", StringComparison.OrdinalIgnoreCase)))
+            .AsImplementedInterfaces()
+            .WithScopedLifetime());
     }
 }
