@@ -202,6 +202,15 @@ csharp_preserve_single_line_blocks = true
 csharp_preserve_single_line_statements = true
 
 #### Naming styles ####
+
+
+dotnet_diagnostic.CA1515.severity = none
+
+
+dotnet_diagnostic.IDE0058.severity = none
+
+
+dotnet_diagnostic.CA1848.severity = none
 [*.{cs,vb}]
 
 # Naming rules (Todas cambiadas a WARNING para bloquear commits)
